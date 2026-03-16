@@ -1,0 +1,12 @@
+social_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: pipeline_user
+      password: pipeline_pass
+      dbname: pipeline
+      schema: staging
+      threads: 4

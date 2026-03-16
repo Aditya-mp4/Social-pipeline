@@ -1,0 +1,5 @@
+# Transform layer dependencies
+dbt-postgres==1.7.4
+apache-airflow==2.8.1
+apache-airflow-providers-postgres==5.10.0
+psycopg2-binary==2.9.9

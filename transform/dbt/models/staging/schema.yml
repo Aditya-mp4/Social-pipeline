@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_social_posts
+    description: >
+      Cleaned and normalised social media posts from the raw ingestion layer.
+      Filters out empty text, future-dated posts, and suspected bot activity.
+    columns:
+      - name: id
+        description: Unique post identifier
+        tests:
+          - unique
+          - not_null
+
+      - name: posted_at
+        description: UTC timestamp when the post was published
+        tests:
+          - not_null
+
+      - name: platform
+        description: Social platform (twitter, linkedin, reddit, hackernews)
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["twitter", "linkedin", "reddit", "hackernews"]
+
+      - name: author
+        description: Normalised lowercase author handle
+        tests:
+          - not_null
+
+      - name: text
+        description: Post body text, whitespace-trimmed
+        tests:
+          - not_null
+
+      - name: word_count
+        description: Number of words in the post text
+        tests:
+          - not_null
+
+      - name: language
+        description: Detected language code (defaults to 'unknown')
+        tests:
+          - not_null

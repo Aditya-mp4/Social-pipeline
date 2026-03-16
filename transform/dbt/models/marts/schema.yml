@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: posts_enriched
+    description: >
+      Enriched social posts with engagement scoring, temporal features,
+      and an AI-readiness flag. Primary input for the AI processing layer.
+    columns:
+      - name: id
+        tests:
+          - unique
+          - not_null
+      - name: engagement_score
+        description: Normalised 0–1 engagement score (likes + 3×reposts)
+        tests:
+          - not_null
+      - name: engagement_tier
+        tests:
+          - accepted_values:
+              values: ["viral", "high", "medium", "low"]
+      - name: ready_for_ai
+        description: True when post has enough English text for AI processing
+
+  - name: hashtag_trends
+    description: >
+      Hourly hashtag aggregations with trend ranking.
+      Used by the dashboard and AI trend-summarisation job.
+    columns:
+      - name: hashtag
+        tests:
+          - not_null
+      - name: post_count
+        tests:
+          - not_null
+      - name: trend_rank
+        description: Rank of hashtag within its hour bucket (1 = top trending)
